@@ -6,59 +6,111 @@
 <title>Rajesh Maurya | DevOps Engineer | AWS, Linux, CI/CD</title>
 <meta name="description" content="Resume of Rajesh Maurya, DevOps Engineer with 18+ years across AWS, Linux, Terraform, Jenkins, Docker and Kubernetes.">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#1f2933;--muted:#5f6c7b;--accent:#0b5ed7;--line:#e3e7ec}
-@media (prefers-color-scheme:dark){:root{--bg:#10151b;--card:#18202a;--text:#e6ebf0;--muted:#9aa7b4;--accent:#6ea8fe;--line:#2a3441}}
+:root{--bg:#f4f6fb;--card:#fff;--text:#1b2433;--muted:#5d6b80;--accent:#2563eb;--accent2:#7c3aed;--line:#e4e9f2;--chip:#eef3ff;--chipt:#1e40af;--shadow:0 4px 18px rgba(20,35,70,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161c26;--text:#e6ebf2;--muted:#94a3b8;--accent:#60a5fa;--accent2:#a78bfa;--line:#263042;--chip:#1c2740;--chipt:#bcd2ff;--shadow:0 4px 18px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
-header{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:20px}
-h1{margin:0;font-size:2rem}
-.role{color:var(--accent);font-weight:600;margin:4px 0 12px}
-.contact{color:var(--muted);font-size:.95rem}
-.contact a{color:var(--accent);text-decoration:none}
-.btn{display:inline-block;margin-top:16px;padding:10px 18px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none;font-weight:600}
-@media (prefers-color-scheme:dark){.btn{color:#10151b}}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 28px;margin-bottom:20px}
-h2{margin:0 0 12px;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-.job{margin-bottom:22px}.job:last-child{margin-bottom:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav div{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600}
+nav a:hover{color:var(--accent)}
+.hero{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:56px 16px 90px}
+.hero-in{max-width:960px;margin:0 auto;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.avatar{width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.7);display:grid;place-items:center;font-size:2.4rem;font-weight:700;letter-spacing:.04em}
+.hero h1{margin:0;font-size:clamp(2rem,5vw,2.8rem);line-height:1.15}
+.hero .role{margin:6px 0 14px;font-size:1.1rem;opacity:.92}
+.hero .contact{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem}
+.hero .contact a{color:#fff;text-decoration:none;opacity:.95}
+.hero .contact a:hover{text-decoration:underline}
+.btns{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem}
+.btn.primary{background:#fff;color:#1e3a8a}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+main{max-width:960px;margin:-56px auto 0;padding:0 16px 64px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px;text-align:center}
+.stat b{display:block;font-size:1.7rem;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.88rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:24px 28px;margin-bottom:22px}
+h2{margin:0 0 16px;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:5px;height:1.1em;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2))}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.skills h4{margin:0 0 8px;font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--chip);color:var(--chipt);padding:3px 11px;border-radius:999px;font-size:.84rem;font-weight:500}
+.timeline{position:relative;padding-left:26px;border-left:2px solid var(--line);margin-left:6px}
+.job{position:relative;margin-bottom:26px}.job:last-child{margin-bottom:0}
+.job::before{content:"";position:absolute;left:-34px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--accent)}
 .job h3{margin:0;font-size:1.05rem}
-.meta{color:var(--muted);font-size:.9rem;margin-bottom:6px}
-ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}
-dl{margin:0}dt{font-weight:600;margin-top:8px}dd{margin:0;color:var(--muted)}
-@media print{body{background:#fff;color:#000}header,section{border:0}.btn{display:none}}
+.job .co{color:var(--muted);font-size:.95rem}
+.date{display:inline-block;margin:4px 0 6px;padding:1px 10px;border-radius:6px;background:var(--chip);color:var(--chipt);font-size:.8rem;font-weight:600}
+ul{margin:6px 0 0;padding-left:20px}li{margin:4px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.two section{margin-bottom:0}
+.edu li{margin:8px 0}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding-bottom:32px}
+@media (max-width:600px){section{padding:20px 18px}.hero{padding-top:36px}}
+@media print{nav,.btns{display:none}body{background:#fff;color:#000}.hero{background:#fff;color:#000;padding:0}.hero .contact a{color:#000}.avatar{display:none}main{margin:0}section,.stat{box-shadow:none}}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <h1>Rajesh Maurya</h1>
-  <div class="role">DevOps Engineer | AWS Cloud | Linux | CI/CD</div>
-  <div class="contact">Ahmedabad, Gujarat &bull; <a href="tel:+919723469966">+91-9723469966</a> &bull; <a href="mailto:rajesh_maurya87@yahoo.co.in">rajesh_maurya87@yahoo.co.in</a></div>
-  <a class="btn" href="Rajesh_Maurya_Resume.pdf" download>Download PDF resume</a>
+<nav><div>
+  <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certs">Certifications</a>
+</div></nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="avatar" aria-hidden="true">RM</div>
+    <div>
+      <h1>Rajesh Maurya</h1>
+      <div class="role">DevOps Engineer &middot; AWS Cloud &middot; Linux &middot; CI/CD</div>
+      <div class="contact">
+        <span>Ahmedabad, Gujarat</span>
+        <a href="tel:+919723469966">+91-9723469966</a>
+        <a href="mailto:rajesh_maurya87@yahoo.co.in">rajesh_maurya87@yahoo.co.in</a>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="Rajesh_Maurya_Resume.pdf" download>Download PDF resume</a>
+        <a class="btn ghost" href="mailto:rajesh_maurya87@yahoo.co.in">Get in touch</a>
+      </div>
+    </div>
+  </div>
 </header>
 
-<section>
+<main>
+<div class="stats">
+  <div class="stat"><b>18+</b><span>Years of experience</span></div>
+  <div class="stat"><b>2</b><span>AWS certifications</span></div>
+  <div class="stat"><b>7</b><span>Roles across 5 companies</span></div>
+  <div class="stat"><b>AWS</b><span>Migrations &amp; IaC</span></div>
+</div>
+
+<section id="about">
   <h2>Professional Summary</h2>
-  <p>DevOps and IT Infrastructure professional with 18+ years of experience across AWS cloud, Linux administration, infrastructure automation, CI/CD, Docker, web/application platforms, database administration, monitoring, security, and cloud migration. Experienced in designing scalable and secure AWS environments, automating deployments with Jenkins and Terraform, and improving reliability, performance, and operational efficiency.</p>
+  <p style="margin:0">DevOps and IT Infrastructure professional with 18+ years of experience across AWS cloud, Linux administration, infrastructure automation, CI/CD, Docker, web/application platforms, database administration, monitoring, security, and cloud migration. Experienced in designing scalable and secure AWS environments, automating deployments with Jenkins and Terraform, and improving reliability, performance, and operational efficiency.</p>
 </section>
 
-<section>
+<section id="skills">
   <h2>Core Skills</h2>
-  <dl>
-    <dt>AWS</dt><dd>EC2, VPC, ALB/NLB, S3, IAM, Route 53, NAT Gateway, VPN, VPC Peering, Direct Connect</dd>
-    <dt>DevOps &amp; IaC</dt><dd>Jenkins, CI/CD, Git, GitHub, GitLab, Docker, Terraform, Shell Scripting</dd>
-    <dt>Cloud &amp; Infrastructure</dt><dd>AWS Cloud Migration, Linux, Windows Server, Apache, Nginx, Tomcat</dd>
-    <dt>Monitoring &amp; Reliability</dt><dd>Nagios, Prometheus, Grafana, ELK, SRE practices, alerting and logging</dd>
-    <dt>Databases</dt><dd>MySQL, MongoDB, replication, backup, maintenance, data purging and administration</dd>
-    <dt>Networking &amp; Security</dt><dd>Firewalls, IPTables, IAM, Jump Servers, SFTP, security hardening, VPN</dd>
-    <dt>Other</dt><dd>Kubernetes, ActiveMQ Artemis, Supervisord, Asterisk (Basic), Maven</dd>
-  </dl>
+  <div class="skills">
+    <div><h4>AWS</h4><div class="chips"><span class="chip">EC2</span><span class="chip">VPC</span><span class="chip">ALB/NLB</span><span class="chip">S3</span><span class="chip">IAM</span><span class="chip">Route 53</span><span class="chip">NAT Gateway</span><span class="chip">VPN</span><span class="chip">VPC Peering</span><span class="chip">Direct Connect</span></div></div>
+    <div><h4>DevOps &amp; IaC</h4><div class="chips"><span class="chip">Jenkins</span><span class="chip">CI/CD</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">Docker</span><span class="chip">Terraform</span><span class="chip">Shell Scripting</span></div></div>
+    <div><h4>Cloud &amp; Infrastructure</h4><div class="chips"><span class="chip">AWS Cloud Migration</span><span class="chip">Linux</span><span class="chip">Windows Server</span><span class="chip">Apache</span><span class="chip">Nginx</span><span class="chip">Tomcat</span></div></div>
+    <div><h4>Monitoring &amp; Reliability</h4><div class="chips"><span class="chip">Nagios</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">ELK</span><span class="chip">SRE practices</span><span class="chip">Alerting &amp; logging</span></div></div>
+    <div><h4>Databases</h4><div class="chips"><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Replication</span><span class="chip">Backup</span><span class="chip">Maintenance</span><span class="chip">Data purging</span></div></div>
+    <div><h4>Networking &amp; Security</h4><div class="chips"><span class="chip">Firewalls</span><span class="chip">IPTables</span><span class="chip">IAM</span><span class="chip">Jump Servers</span><span class="chip">SFTP</span><span class="chip">Security hardening</span><span class="chip">VPN</span></div></div>
+    <div><h4>Other</h4><div class="chips"><span class="chip">Kubernetes</span><span class="chip">ActiveMQ Artemis</span><span class="chip">Supervisord</span><span class="chip">Asterisk (Basic)</span><span class="chip">Maven</span></div></div>
+  </div>
 </section>
 
-<section>
+<section id="experience">
   <h2>Professional Experience</h2>
+  <div class="timeline">
 
-  <div class="job"><h3>DevOps Engineer, RubikX, Ahmedabad (Remote)</h3><div class="meta">Dec 2024 &ndash; Present</div>
+  <div class="job"><h3>DevOps Engineer</h3><div class="co">RubikX, Ahmedabad (Remote)</div><span class="date">Dec 2024 &ndash; Present</span>
   <ul>
     <li>Design and manage scalable, secure and high-performance AWS cloud infrastructure for business workloads.</li>
     <li>Architect AWS solutions and manage Kubernetes environments for microservices orchestration, resource efficiency and fault tolerance.</li>
@@ -68,7 +120,7 @@ dl{margin:0}dt{font-weight:600;margin-top:8px}dd{margin:0;color:var(--muted)}
     <li>Contribute to cloud migrations and deployment optimization, improving performance, release velocity and system availability.</li>
   </ul></div>
 
-  <div class="job"><h3>Senior Linux Administrator, Design'N'Buy WebToPrint Pvt. Ltd., Ahmedabad</h3><div class="meta">Dec 2021 &ndash; Nov 2024</div>
+  <div class="job"><h3>Senior Linux Administrator</h3><div class="co">Design'N'Buy WebToPrint Pvt. Ltd., Ahmedabad</div><span class="date">Dec 2021 &ndash; Nov 2024</span>
   <ul>
     <li>Managed SaaS infrastructure hosted across AWS, DigitalOcean, IONOS, Rackspace and InMotion.</li>
     <li>Performed end-to-end deployment and administration of web applications using Apache, Nginx, PHP and MySQL.</li>
@@ -77,7 +129,7 @@ dl{margin:0}dt{font-weight:600;margin-top:8px}dd{margin:0;color:var(--muted)}
     <li>Performed Linux administration, shell scripting and cloud migration activities.</li>
   </ul></div>
 
-  <div class="job"><h3>Full-Time Consultant, Phonon Communications Pvt. Ltd., Vadodara</h3><div class="meta">Mar 2021 &ndash; Nov 2021</div>
+  <div class="job"><h3>Full-Time Consultant</h3><div class="co">Phonon Communications Pvt. Ltd., Vadodara</div><span class="date">Mar 2021 &ndash; Nov 2021</span>
   <ul>
     <li>Migrated in-house data centers in Bangalore and Navi Mumbai, along with web application infrastructure, to AWS.</li>
     <li>Designed and implemented AWS networking including VPCs, public/private subnets, route tables, VPN, VPC peering, NAT, IGW, ALB and NLB.</li>
@@ -87,7 +139,7 @@ dl{margin:0}dt{font-weight:600;margin-top:8px}dd{margin:0;color:var(--muted)}
     <li>Implemented Docker, Jenkins and GitHub-based development and deployment workflows.</li>
   </ul></div>
 
-  <div class="job"><h3>Assistant Manager &ndash; IT Infrastructure, Phonon Communications Pvt. Ltd., Vadodara</h3><div class="meta">Jan 2017 &ndash; Sep 2020</div>
+  <div class="job"><h3>Assistant Manager &ndash; IT Infrastructure</h3><div class="co">Phonon Communications Pvt. Ltd., Vadodara</div><span class="date">Jan 2017 &ndash; Sep 2020</span>
   <ul>
     <li>Managed on-premises data centers in Mumbai and Bangalore and administered Linux and Windows server environments.</li>
     <li>Configured and maintained Apache, Tomcat, domain controllers, file servers and application servers.</li>
@@ -96,50 +148,55 @@ dl{margin:0}dt{font-weight:600;margin-top:8px}dd{margin:0;color:var(--muted)}
     <li>Installed and maintained HPE and IBM tower/rack servers and coordinated with vendors, clients and engineering teams.</li>
   </ul></div>
 
-  <div class="job"><h3>Network &amp; System Engineer, RL WEB Solution, Ahmedabad</h3><div class="meta">Oct 2011 &ndash; Jan 2017</div>
+  <div class="job"><h3>Network &amp; System Engineer</h3><div class="co">RL WEB Solution, Ahmedabad</div><span class="date">Oct 2011 &ndash; Jan 2017</span>
   <ul>
     <li>Administered Linux and Windows servers, including performance monitoring, account management, backups and routine maintenance.</li>
     <li>Supported daily infrastructure operations, system monitoring and server administration.</li>
   </ul></div>
 
-  <div class="job"><h3>System Engineer, Wiptech Peripheral Limited, Ahmedabad</h3><div class="meta">Dec 2010 &ndash; Oct 2011</div>
+  <div class="job"><h3>System Engineer</h3><div class="co">Wiptech Peripheral Limited, Ahmedabad</div><span class="date">Dec 2010 &ndash; Oct 2011</span>
   <ul><li>Provided desktop and technical support at customer locations.</li></ul></div>
 
-  <div class="job"><h3>Technical Trainer, Jetking Infotrain Limited, Ahmedabad</h3><div class="meta">May 2008 &ndash; Oct 2010</div>
+  <div class="job"><h3>Technical Trainer</h3><div class="co">Jetking Infotrain Limited, Ahmedabad</div><span class="date">May 2008 &ndash; Oct 2010</span>
   <ul><li>Delivered technical training in Linux, Windows and networking.</li></ul></div>
+
+  </div>
 </section>
 
-<section>
-  <h2>Certifications</h2>
-  <ul>
-    <li>AWS Certified Cloud Practitioner &mdash; Oct 2022</li>
-    <li>AWS Certified Solutions Architect &ndash; Associate &mdash; Jan 2023</li>
-  </ul>
-</section>
-
-<section>
+<div class="two">
+<section id="education" class="edu">
   <h2>Education</h2>
   <ul>
-    <li>Master of Computer Applications (MCA), Cloud Computing &mdash; Jain Online University &mdash; 2025&ndash;2027 (Pursuing)</li>
-    <li>Bachelor of Computer Applications (BCA) &mdash; Amity University &mdash; 2021&ndash;2024 &mdash; CGPA 7.39</li>
-    <li>Diploma in Electronics &amp; Communication (DEC) &mdash; Government Polytechnic, Ahmedabad &mdash; 2004&ndash;2007 &mdash; 63%</li>
-    <li>HSC (XII) &mdash; Gujarat Board, Ahmedabad &mdash; 2004 &mdash; 57.23%</li>
-    <li>SSC (X) &mdash; Gujarat Board, Ahmedabad &mdash; 2002 &mdash; 85.71%</li>
+    <li><b>MCA, Cloud Computing</b><br>Jain Online University &middot; 2025&ndash;2027 (Pursuing)</li>
+    <li><b>BCA</b><br>Amity University &middot; 2021&ndash;2024 &middot; CGPA 7.39</li>
+    <li><b>Diploma in Electronics &amp; Communication</b><br>Government Polytechnic, Ahmedabad &middot; 2004&ndash;2007 &middot; 63%</li>
+    <li><b>HSC (XII)</b><br>Gujarat Board, Ahmedabad &middot; 2004 &middot; 57.23%</li>
+    <li><b>SSC (X)</b><br>Gujarat Board, Ahmedabad &middot; 2002 &middot; 85.71%</li>
   </ul>
 </section>
 
-<section>
-  <h2>Achievements</h2>
-  <ul>
-    <li>Best Employee Award &mdash; RL Web Solutions, Ahmedabad &mdash; March 2012</li>
-    <li>Best Performance System Award &mdash; Design'N'Buy WebToPrint Pvt. Ltd., Ahmedabad &mdash; 2022</li>
-  </ul>
-</section>
-
-<section>
-  <h2>Languages</h2>
-  <p>English &bull; Hindi &bull; Gujarati</p>
-</section>
+<div>
+  <section id="certs">
+    <h2>Certifications</h2>
+    <ul>
+      <li><b>AWS Certified Cloud Practitioner</b> &middot; Oct 2022</li>
+      <li><b>AWS Certified Solutions Architect &ndash; Associate</b> &middot; Jan 2023</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Achievements</h2>
+    <ul>
+      <li>Best Employee Award &middot; RL Web Solutions &middot; March 2012</li>
+      <li>Best Performance System Award &middot; Design'N'Buy WebToPrint &middot; 2022</li>
+    </ul>
+  </section>
+  <section style="margin-bottom:0">
+    <h2>Languages</h2>
+    <div class="chips"><span class="chip">English</span><span class="chip">Hindi</span><span class="chip">Gujarati</span></div>
+  </section>
+</div>
+</div>
 </main>
+<footer>&copy; Rajesh Maurya</footer>
 </body>
 </html>
